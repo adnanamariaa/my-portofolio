@@ -1,0 +1,7 @@
+# Notițe personale
+agent_docs/
+CLAUDE.md
+.claude/
+
+# Setări IDE
+.idea/

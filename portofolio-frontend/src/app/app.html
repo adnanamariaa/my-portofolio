@@ -1,0 +1,66 @@
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-kicker">Economic Informatics student</p>
+      <h1>Hi, I'm Adnana.</h1>
+    </div>
+    <img class="hero-photo" src="images/me.jpg" alt="Portrait of Adnana" />
+  </div>
+</header>
+
+<app-section heading="About me" theme="light">
+  <div class="about">
+    <p>
+      I'm a third-year Economic Informatics student at ASE, originally from Craiova.
+      I like building things people actually see and click, which is how I ended up
+      in frontend. With this website, I'm also learning what happens behind it.
+    </p>
+    <p>
+      For a year, I was also a barista at Starbucks, alongside university.
+      It pulled me out of my introvert shell and taught me how to split my
+      time between very different things.
+    </p>
+
+    <dl class="facts">
+      <div>
+        <dt>Travel</dt>
+        <dd>Always planning the next trip</dd>
+      </div>
+      <div>
+        <dt>Pets</dt>
+        <dd>A turtle, my QA tester. Bugs caught: 0. Reason: too slow.</dd>
+      </div>
+    </dl>
+  </div>
+</app-section>
+
+<app-section heading="My journey" theme="dark">
+  @if (journey$ | async; as journey) {
+    <div class="timeline">
+      @for (item of journey; track item.id) {
+        <app-timeline-item
+          [heading]="item.organization"
+          [date]="item.period"
+          [tag]="item.type">
+          <app-card
+            [heading]="item.role"
+            [summary]="item.summary"
+            [technologies]="item.technologies"
+            [details]="item.highlights" />
+        </app-timeline-item>
+      }
+    </div>
+  }
+</app-section>
+
+<app-section heading="Things I built" theme="light">
+  @if (projects$ | async; as projects) {
+    @for (project of projects; track project.id) {
+      <app-card
+        [heading]="project.name"
+        [summary]="project.description"
+        [technologies]="project.technologies"
+        [details]="project.highlights" />
+    }
+  }
+</app-section>

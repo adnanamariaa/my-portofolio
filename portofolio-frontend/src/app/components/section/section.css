@@ -1,0 +1,53 @@
+:host {
+  --bg: var(--cream);
+  --fg: var(--ink);
+  --muted: #5d5c4f;
+  --line: rgba(13, 13, 11, 0.2);
+  --accent-bg: var(--ink);
+  --accent-fg: var(--cream);
+
+  display: block;
+  padding: 96px 24px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+:host(.dark) {
+  --bg: var(--ink);
+  --fg: var(--cream);
+  --muted: #b5b6a0;
+  --line: rgba(244, 246, 210, 0.25);
+  --accent-bg: var(--cream);
+  --accent-fg: var(--ink);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 64px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.heading {
+  position: sticky;
+  top: 48px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 800px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .heading {
+    position: static;
+  }
+}

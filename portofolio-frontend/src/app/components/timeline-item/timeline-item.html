@@ -1,0 +1,11 @@
+<div class="marker">
+  <h3 class="heading">{{ heading }}</h3>
+  <div class="meta">
+    <span class="date">{{ date }}</span>
+    @if (tag) {
+      <span class="tag">{{ tag }}</span>
+    }
+  </div>
+</div>
+
+<ng-content />

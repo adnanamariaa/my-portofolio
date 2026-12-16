@@ -1,0 +1,31 @@
+<article class="card">
+  <h3>{{ heading }}</h3>
+
+  @if (subtitle) {
+    <p class="subtitle">{{ subtitle }}</p>
+  }
+  @if (period) {
+    <p class="period">{{ period }}</p>
+  }
+  @if (summary) {
+    <p class="summary">{{ summary }}</p>
+  }
+
+  @if (technologies.length) {
+    <div class="chips">
+      @for (tech of technologies; track tech) {
+        <app-tech-chip [name]="tech" />
+      }
+    </div>
+  }
+
+  @if (details.length) {
+    <ul class="details">
+      @for (item of details; track $index) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  }
+
+  
+</article>
