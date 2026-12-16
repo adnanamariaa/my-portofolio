@@ -3,12 +3,13 @@ import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { Experience } from "../models/experience";
 import { Project } from "../models/project";
+import { environment } from "../../environments/environment";
 
 @Injectable({providedIn: 'root'})
 export class PortofolioService{
 
-    private readonly apiUrl = 'http://localhost:8080/api';
-
+    private readonly apiUrl = environment.apiUrl;
+    
     constructor(private http: HttpClient){}
 
     getExperiences(): Observable<Experience[]>{
