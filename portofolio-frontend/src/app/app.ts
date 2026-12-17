@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { catchError, EMPTY, Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
-import { Observable } from 'rxjs';
 import { Experience } from './models/experience';
 import { Project } from './models/project';
 import { PortofolioService } from './services/portofolio.service';
@@ -16,12 +16,21 @@ import { Section } from './components/section/section';
 })
 export class App {
 
-
   journey$: Observable<Experience[]>;
   projects$: Observable<Project[]>;
+  loadFailed = signal(false);
 
   constructor(private portfolioService: PortofolioService) {
-    this.journey$ = this.portfolioService.getExperiences();
-    this.projects$ = this.portfolioService.getProjects();
+    this.journey$ = this.portfolioService.getExperiences().pipe(
+      catchError(() => this.handleError())
+    );
+    this.projects$ = this.portfolioService.getProjects().pipe(
+      catchError(() => this.handleError())
+    );
+  }
+
+  private handleError(): Observable<never> {
+    this.loadFailed.set(true);
+    return EMPTY;
   }
 }

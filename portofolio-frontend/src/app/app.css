@@ -87,29 +87,6 @@
   color: var(--muted);
 }
 
-.why-item {
-  padding: 24px 0;
-  border-top: 1px solid var(--line);
-}
-
-.why-item h3 {
-  margin: 0 0 6px;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 2rem;
-  line-height: 1.1;
-}
-
-.why-item p {
-  margin: 0;
-  max-width: 60ch;
-  color: var(--muted);
-}
-
-.why-closing {
-  margin: 48px 0 0;
-  font-family: var(--font-display);
+.status {
   font-style: italic;
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  line-height: 1;
 }

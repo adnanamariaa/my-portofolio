@@ -50,6 +50,10 @@
         </app-timeline-item>
       }
     </div>
+  } @else if (loadFailed()) {
+    <p class="status">Could not load the data. Please try again later.</p>
+  } @else {
+    <p class="status">Loading... The server may take up to a minute to wake up.</p>
   }
 </app-section>
 
@@ -62,5 +66,9 @@
         [technologies]="project.technologies"
         [details]="project.highlights" />
     }
+  } @else if (loadFailed()) {
+    <p class="status">Could not load the data. Please try again later.</p>
+  } @else {
+    <p class="status">Loading... The server may take up to a minute to wake up.</p>
   }
 </app-section>
