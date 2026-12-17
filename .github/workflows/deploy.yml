@@ -1,0 +1,33 @@
+name: Deploy frontend to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: portofolio-frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx ng build --base-href /my-portofolio/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: portofolio-frontend/dist/portofolio-frontend/browser
+      - id: deployment
+        uses: actions/deploy-pages@v4
